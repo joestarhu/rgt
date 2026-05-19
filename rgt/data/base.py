@@ -1,13 +1,17 @@
 from datetime import datetime
+from typing import Annotated
 
 from sqlalchemy import BigInteger, DateTime, func, Boolean, false
-from sqlalchemy.orm import DeclarativeBase, Mapped as M, mapped_column as mc
+from sqlalchemy.orm import Mapped as M, mapped_column as mc
 
 
-class ModelBase(DeclarativeBase):
-    # Abstract Base Class
-    __abstract__ = True
+DATETIME_TZ = Annotated[
+    datetime,
+    mc(DateTime(timezone=True), server_default=func.now(), index=True)
+]
 
+
+class BaseMixin:
     id: M[int] = mc(
         BigInteger,
         primary_key=True,
@@ -15,28 +19,14 @@ class ModelBase(DeclarativeBase):
         comment="ID"
     )
 
-    created_at: M[datetime] = mc(
-        DateTime(timezone=True),
-        server_default=func.now(),
-        index=True,
-        comment="数据创建时间"
-    )
-
-    updated_at: M[datetime] = mc(
-        DateTime(timezone=True),
-        server_default=func.now(),
-        onupdate=func.now()
-        index=True,
-        comment="数据更新时间"
-    )
+    created_at: M[DATETIME_TZ] = mc(comment="数据创建时间")
+    updated_at: M[DATETIME_TZ] = mc(onupdate=func.now(), comment="数据更新时间")
 
 
-class LogicDeleteMixin:
-    __abstract__ = True
-
+class SoftDeleteMixin:
     is_deleted: M[bool] = mc(
         Boolean,
         server_default=false(),
         index=True,
-        comment="逻辑删除标识"
+        comment="软删除标识"
     )

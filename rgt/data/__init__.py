@@ -1,7 +1,7 @@
-from .base import ModelBase, LogicDeleteMixin
+from .base import BaseMixin, SoftDeleteMixin
 
 
 __all__ = [
-    "ModelBase",
-    "LogicDeleteMixin",
+    "BaseMixin",
+    "SoftDeleteMixin",
 ]
