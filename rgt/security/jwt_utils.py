@@ -45,7 +45,6 @@ class JWTManager:
             "iat": iat,
             "exp": exp,
         }
-
         return jwt.encode(
             claims=payload,
             key=self.key,
@@ -59,9 +58,11 @@ class JWTManager:
         Args:
             token(str):json web token字符串
 
+        Raises:
+            ExpiredSignatureError:jwt过期
         """
         return jwt.decode(
             token=token,
             key=self.key,
-            algorithms=self.algorithm
+            algorithms=[self.algorithm]
         )
