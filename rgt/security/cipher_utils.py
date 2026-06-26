@@ -74,8 +74,11 @@ class AESECBManager:
             return ""
 
         phone_array = [self.decrypt(v) for v in encrypted_text.split(",")]
+        size = len(phone_array)
+
+        # 组装手机号
         phone = "".join([phone_array[i][0]
-                        for i in range(8)]) + phone_array[-1]
+                        for i in range(size-1)]) + phone_array[-1]
 
         if mask:
             phone = f"{phone[:3]}****{phone[7:]}"
