@@ -7,7 +7,7 @@ from sqlalchemy.orm import Mapped as M, mapped_column as mc
 
 DATETIME_TZ = Annotated[
     datetime,
-    mc(DateTime(timezone=True), server_default=func.now(), index=True)
+    mc(DateTime(timezone=True), server_default=func.now())
 ]
 
 
@@ -27,6 +27,5 @@ class SoftDeleteMixin:
     is_deleted: M[bool] = mc(
         Boolean,
         server_default=false(),
-        index=True,
         comment="软删除标识"
     )
