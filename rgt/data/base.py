@@ -1,7 +1,7 @@
 from datetime import datetime
 from typing import Annotated
 
-from sqlalchemy import BigInteger, DateTime, func, Boolean, false
+from sqlalchemy import BigInteger, DateTime, func
 from sqlalchemy.orm import Mapped as M, mapped_column as mc
 
 
@@ -24,8 +24,8 @@ class BaseMixin:
 
 
 class SoftDeleteMixin:
-    is_deleted: M[bool] = mc(
-        Boolean,
-        server_default=false(),
-        comment="软删除标识"
+    deleted_at: M[datetime] = mc(
+        DateTime(timezone=True),
+        nullable=True,
+        comment="软删除时间"
     )
