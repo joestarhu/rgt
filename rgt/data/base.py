@@ -5,10 +5,7 @@ from sqlalchemy import BigInteger, DateTime, func
 from sqlalchemy.orm import Mapped as M, mapped_column as mc
 
 
-DATETIME_TZ = Annotated[
-    datetime,
-    mc(DateTime(timezone=True), server_default=func.now())
-]
+DATETIME_TZ = Annotated[datetime, mc(DateTime(timezone=True))]
 
 
 class BaseMixin:
@@ -18,14 +15,19 @@ class BaseMixin:
         autoincrement=True,
         comment="ID"
     )
+    created_at: M[DATETIME_TZ] = mc(
+        comment="数据创建时间",
+        server_default=func.now()
+    )
 
-    created_at: M[DATETIME_TZ] = mc(comment="数据创建时间")
-    updated_at: M[DATETIME_TZ] = mc(onupdate=func.now(), comment="数据更新时间")
+    updated_at: M[DATETIME_TZ] = mc(
+        comment="数据更新时间",
+        nullable=True,
+    )
 
 
 class SoftDeleteMixin:
-    deleted_at: M[datetime] = mc(
-        DateTime(timezone=True),
+    deleted_at: M[DATETIME_TZ] = mc(
+        comment="数据软删除时间",
         nullable=True,
-        comment="软删除时间"
     )
